@@ -18,41 +18,55 @@ export default function App(){
     
     return(
         <View style={style.container}>
-            <SummaryCard
+            <View style={{flexDirection: 'row'}}>
+                <SummaryCard
                 title='Income'
                 amount={income}
                 color='green'
-            />
+                flex={1}
+                />
 
-            <SummaryCard
+                <SummaryCard
                 title='Expenses'
                 amount={expenseTotal}
                 color='red'
+                flex={1}
                 />
+            </View>
 
-            <SummaryCard
-                title='Profit'
-                amount={income - expenseTotal}
-                color='black'
+            <View style={{flexDirection: 'row'}}>
+                <SummaryCard
+                    title='Profit'
+                    amount={income - expenseTotal}
+                    color='black'
+                    flex={2}
                 />
+            </View>
 
-            <ActionButton 
+            <View style={[{flexDirection:'row'}, {justifyContent: 'space-evenly'},{alignContent:'stretch'}]}>
+                <View style={{flex:1}}>
+                    <ActionButton 
                 title={incomeLabel}
                 textColor='white'
                 backgroundColor='black'
                 borderColor='black'
                 borderWidth={1}
                 onPress={() => setIncome(income => income + newIncome)}
-            />
+                />    
+                </View>
 
-            <ActionButton
+                <View style={{flex:1}}>
+                    <ActionButton
                 title={expenseLabel}
                 backgroundColor='white'
                 textColor='black'
                 borderColor='grey'
                 borderWidth={1}
                 onPress={() => setExpenseTotal(expenseTotal => expenseTotal + newExpense)}
-                />
+                />   
+                </View>
+            </View>
+            
 
             <ActionButton
                 title='Reset dashboard'

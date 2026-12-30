@@ -3,12 +3,13 @@ import { View, Text, StyleSheet } from "react-native";
 interface SummaryCardProps{
     title: string,
     amount: number,
-    color: string
+    color: string,
+    flex: number,
 }
 
 export default function SummaryCard(props: SummaryCardProps){
     return(
-        <View style={style.card}>
+        <View style={[style.card, { flex: props.flex }]}>
                         <Text style={style.normalText}>{props.title}</Text>
                         <Text style={[style.amountText, {color: props.color}]}>{formatter.format(props.amount)}</Text>
                     </View>
@@ -23,10 +24,10 @@ const formatter = new Intl.NumberFormat('en-ZA', {
 const style = StyleSheet.create(
     {
        card : {
-       marginTop: 20,
-       paddingTop: 10,
-       paddingBottom: 10,
-       paddingStart: 10,
+       marginTop: 15,
+       marginHorizontal: 5,
+       paddingHorizontal: 10,
+       paddingVertical: 20,
        backgroundColor: '#ffffff',
        borderWidth: 1,
        borderColor: '#e4e4e7',
@@ -44,7 +45,7 @@ const style = StyleSheet.create(
     },
     amountText: {
         color: 'green',
-        fontSize: 25,
+        fontSize: 23,
         fontWeight: '500'
     }
     }

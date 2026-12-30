@@ -1,4 +1,6 @@
 import { View, StyleSheet, Platform, StatusBar } from 'react-native';
+import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
+
 import Header from './components/Header';
 import Dashboard from './components/Dashboard';
 import Footer from './components/Footer';
@@ -7,14 +9,16 @@ const amount = 15000;
 
 export default function App() {
   return (
-    <View style={styles.container}>
-      <Header
-        heading='Mafube Precast'
+    <SafeAreaProvider>
+      <SafeAreaView>
+        <Header
+        heading='Mafube Precasts'
         subHeading='Business Dashboard'
       />
       <Dashboard/>
       <Footer companyName='Duetone Tech Solutions' />
-    </View>
+      </SafeAreaView>
+    </SafeAreaProvider>
   );
 }
 

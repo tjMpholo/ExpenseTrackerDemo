@@ -28,7 +28,7 @@ const style = StyleSheet.create({
         alignItems: 'center',
         paddingVertical: 14,
         paddingHorizontal: 24,
-        marginTop: 10
+        marginTop: 10,
     },
     textLabel:{
         fontWeight:500,
