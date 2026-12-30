@@ -42,7 +42,7 @@ export default function App(){
                 backgroundColor='black'
                 borderColor='black'
                 borderWidth={1}
-                onPress={() => setIncome(income + newIncome)}
+                onPress={() => setIncome(income => income + newIncome)}
             />
 
             <ActionButton
